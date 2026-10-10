@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duplexbefund – Befundassistent für die Duplexsonographie</title>
+  <meta name="description" content="Kostenlose Desktop-App für macOS und Windows: Befunde der Duplexsonographie (Carotiden, Beinarterien, Beinvenen) anklicken – Bewertung, Befundtext und Diagnosen entstehen automatisch, mit GDT-Anbindung an Praxissoftware wie EOSWIN.">
+  <link rel="icon" href="icon.png">
+  <style>
+    :root {
+      --bg: #f3f6fb; --panel: #ffffff; --text: #1a2233; --muted: #52607a; --line: #d9e1ef;
+      --accent: #1d4ed8; --accent-2: #1e3a8a; --accent-soft: #dbeafe;
+      --shadow: 0 20px 50px rgba(20, 40, 90, .14);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e1424; --panel: #151d33; --text: #e6ecf8; --muted: #9aa8c6; --line: #263250; --accent: #60a5fa; --accent-2: #93c5fd; --accent-soft: #1a2a4d; --shadow: 0 20px 50px rgba(0,0,0,.4); }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header.hero { padding: 72px 0 40px; text-align: center; }
+    .hero img.logo { width: 96px; height: 96px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 12px 0 6px; letter-spacing: -.02em; }
+    .tagline { font-size: 1.2rem; color: var(--muted); max-width: 700px; margin: 0 auto 28px; }
+    .downloads { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 600; min-width: 230px; }
+    .btn small { font-weight: 400; opacity: .85; font-size: .8rem; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-2); }
+    .meta { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+    .shot { margin: 40px auto 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .shot img { display: block; width: 100%; height: auto; }
+    section { padding: 56px 0; }
+    h2 { font-size: 1.7rem; margin: 0 0 20px; letter-spacing: -.01em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 16px 60px; position: relative; }
+    .steps li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .95rem; }
+    th { color: var(--muted); font-weight: 600; width: 38%; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+    .example { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; font-size: .95rem; white-space: pre-line; }
+    .notice { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px 20px; }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <img class="logo" src="icon.png" alt="">
+      <h1>Duplexbefund</h1>
+      <p class="tagline">Befundassistent für die Duplexsonographie der Gefäße. Carotiden, Beinarterien und Beinvenen: Messwerte eintragen, Befunde je Seite anklicken – Befundtext, Zusammenfassung und Diagnosen entstehen automatisch und gehen per Klick in die Praxissoftware.</p>
+      <div class="downloads">
+        <a class="btn primary" href="https://github.com/fmatsch/duplexbefund/releases/latest/download/Duplexbefund-mac-universal.zip">
+          Download für macOS <small>Intel &amp; Apple Silicon · ZIP</small>
+        </a>
+        <a class="btn primary" href="https://github.com/fmatsch/duplexbefund/releases/latest/download/Duplexbefund-windows-portable.exe">
+          Download für Windows <small>64 Bit · startet ohne Installation</small>
+        </a>
+      </div>
+      <p class="meta">Kostenlos &amp; quelloffen (MIT) · <a href="https://github.com/fmatsch/duplexbefund">Quellcode auf GitHub</a> · <a href="https://github.com/fmatsch/duplexbefund/releases">alle Versionen</a> · Schwesterprogramme: <a href="https://fmatsch.github.io/echobefund/">Echobefund</a> · <a href="https://fmatsch.github.io/abdomenbefund/">Abdomenbefund</a> · <a href="https://fmatsch.github.io/ergobefund/">Ergobefund</a></p>
+      <div class="shot"><img src="screenshot.png" alt="Duplexbefund mit Messwerten, Seitenmatrix und automatisch erstelltem Befundtext (Beispieldaten)" width="1500" height="1150"></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Funktionen</h2>
+      <div class="grid">
+        <div class="card"><h3>Drei Untersuchungsgebiete</h3><p>Carotiden und Vertebralarterien, Beinarterien und Beinvenen – pro Befund ein- und ausblendbar. Nur das Untersuchte erscheint im Befund.</p></div>
+        <div class="card"><h3>Links · Beidseits · Rechts</h3><p>Jede Aussage seitengetrennt: Im Text steht automatisch „Hochgradige Stenose der A. carotis interna rechts“ bzw. „Tiefes Venensystem beidseits komprimierbar und durchgängig“.</p></div>
+        <div class="card"><h3>Messwerte mit Bewertung</h3><p>PSV, EDV und PSV-Ratio der ICA, Intima-Media-Dicke, Knöchel-Arm-Index aus den Drücken, Refluxzeiten der Venen – mit editierbaren Grenzwerten und automatischem Vorschlag.</p></div>
+        <div class="card"><h3>Carotis: Stenosegrad</h3><p>Vorschlag nach den Geschwindigkeitskriterien (50–69 % ab PSV 125 cm/s, ab 70 % über 230 cm/s) – geringgradige Stenosen und Verschlüsse wählt man selbst.</p></div>
+        <div class="card"><h3>Beinarterien nach Segmenten</h3><p>Becken, A. femoralis communis/superficialis, A. poplitea und Unterschenkel mit Stenosegraden, Verschluss, Stent und Bypass, dazu Fontaine-Stadium und Flussprofil.</p></div>
+        <div class="card"><h3>Beinvenen</h3><p>Thrombose nach Segment, Klappenfunktion mit Reflux, V. saphena magna und parva, Perforansvenen, Varikose und Thrombophlebitis, CEAP.</p></div>
+        <div class="card"><h3>„Alles normal“ für den Rest</h3><p>Erst die Befunde anklicken, dann alle übrigen Felder mit einem Klick auf unauffällig setzen – pro Gebiet und Karte auch einzeln. Vorlagen wie „Beinvenen unauffällig“.</p></div>
+        <div class="card"><h3>Vorbefund, Archiv &amp; PDF</h3><p>Frühere Messwerte stehen neben den Feldern, der Verlaufssatz nennt Veränderungen. Verschlüsseltes Befundarchiv, PDF-Export und Druck.</p></div>
+        <div class="card"><h3>GDT-Anbindung</h3><p>Patientendaten aus der Praxissoftware übernehmen und den Befund zurück in die Kartei senden – z. B. mit EOSWIN. Eine Ampel zeigt den Verbindungsstatus.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Beispiel</h2>
+      <p>Eingetragen: ICA rechts PSV 248 cm/s, EDV 96 cm/s, ACC 62 cm/s; ICA links PSV 82 cm/s – danach „Alles normal“. Ergebnis (Auszug, Beispieldaten):</p>
+      <div class="example">Carotiden: Zarte Gefäßwand der A. carotis communis links (IMT 0,81 mm). Verdickte Intima-Media der A. carotis communis rechts (IMT 0,92 mm). Keine Plaques im Bulbus und in der A. carotis interna beidseits. Keine hämodynamisch relevante Stenose der A. carotis interna links (PSV ICA 82 cm/s; EDV 21 cm/s; Ratio 1,2). Hochgradige Stenose (70–99 %) der A. carotis interna rechts (PSV ICA 248 cm/s; EDV 96 cm/s; Ratio 4,0). Antegrader Fluss in der A. vertebralis beidseits.
+
+Zusammenfassung: Intima-Media-Verdickung der A. carotis communis rechts. Hochgradige ICA-Stenose (70–99 %) rechts. Darüber hinaus unauffälliger duplexsonographischer Befund im untersuchten Gefäßgebiet.
+
+Diagnosen: Intima-Media-Verdickung der A. carotis communis rechts. Hochgradige ICA-Stenose (70–99 %) rechts.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Installation</h2>
+      <div class="two">
+        <div class="card">
+          <h3>macOS</h3>
+          <p>ZIP öffnen und <code>Duplexbefund.app</code> in den Ordner „Programme“ ziehen. Beim ersten Start: <strong>Rechtsklick → Öffnen</strong> und bestätigen (die App ist nicht bei Apple notarisiert).</p>
+        </div>
+        <div class="card">
+          <h3>Windows</h3>
+          <p>Die <code>.exe</code> kann direkt gestartet werden, z. B. aus <code>C:\Programme\Duplexbefund\</code>. Bei der SmartScreen-Warnung: <strong>Weitere Informationen → Trotzdem ausführen</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Anbindung an EOSWIN (GDT)</h2>
+      <p>Duplexbefund arbeitet als GDT-2.1-Gerät – die Einrichtung ist dieselbe wie bei Echobefund, nur mit eigenen Kennungen. So können beide Programme denselben Austauschordner nutzen.</p>
+      <p><a href="https://fmatsch.github.io/echobefund/anleitung/">📘 Schritt-für-Schritt-Anleitung (am Beispiel Echobefund – Kennungen aus der Tabelle unten verwenden)</a></p>
+      <ol class="steps">
+        <li><strong>In Duplexbefund:</strong> Einstellungen → „Praxissoftware (GDT)“ → Anbindung aktivieren, Austauschordner wählen (z. B. <code>C:\GDT</code>) und „Testen“.</li>
+        <li><strong>In EOSWIN:</strong> ein weiteres GDT-Gerät (z. B. „Duplexsonographie“) mit den Werten aus der Tabelle anlegen und als Programm den Pfad zur Duplexbefund-<code>.exe</code> eintragen.</li>
+        <li><strong>Im Alltag:</strong> Gerät aus der Kartei aufrufen → Befunde anklicken → „An EOSWIN senden“.</li>
+      </ol>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <tr><th>Austauschordner</th><td>in beiden Programmen identisch, z. B. <code>C:\GDT</code> oder <code>\\SERVER\GDT</code></td></tr>
+          <tr><th>Datei EOSWIN → Duplexbefund</th><td><code>DUPLEOSW.GDT</code></td></tr>
+          <tr><th>Datei Duplexbefund → EOSWIN</th><td><code>EOSWDUPL.GDT</code></td></tr>
+          <tr><th>GDT-IDs</th><td><code>DUPLEX</code> (Duplexbefund) · <code>EOSWIN</code> (Praxissoftware)</td></tr>
+          <tr><th>Satzarten</th><td>6301/6302 (Auftrag) · 6310 (Befund zurück) · 6311 (Befund anzeigen)</td></tr>
+          <tr><th>Zeichensatz</th><td>automatisch wie im Auftrag (CP437, CP1252 oder 7 Bit)</td></tr>
+        </table>
+      </div>
+      <p class="meta">Alle Kennungen und Dateinamen sind in Duplexbefund anpassbar. Die Menüpunkte in EOSWIN können abweichen – der MCW-Support hilft mit den obigen Angaben weiter.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Wichtige Hinweise</h2>
+      <div class="notice">
+        <p><strong>Kein Medizinprodukt.</strong> Die mitgelieferten Grenzwerte sind gebräuchliche Richtwerte und größtenteils Vorschläge (in der App gekennzeichnet). Grenzwerte, Textbausteine und jeder erzeugte Befund müssen von der verantwortlichen Ärztin bzw. dem verantwortlichen Arzt geprüft werden.</p>
+        <p style="margin-bottom:0"><strong>Datenschutz.</strong> Duplexbefund stellt keine Verbindung ins Internet her. Das Befundarchiv lässt sich in den Einstellungen verschlüsseln (empfohlen). Zusätzlich sollte die Festplattenverschlüsselung (FileVault/BitLocker) aktiv sein, und Archiv samt Schlüsseldatei gehört in die Datensicherung der Praxis.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Duplexbefund · MIT-Lizenz · <a href="https://github.com/fmatsch/duplexbefund">GitHub</a> · <a href="https://github.com/fmatsch/duplexbefund/issues">Fehler melden</a>
+    </div>
+  </footer>
+</body>
+</html>

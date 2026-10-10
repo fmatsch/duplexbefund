@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <!-- Gefäß mit Aufzweigung (Karotisgabel) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 860 V610 C512 520 380 500 380 330 V230" stroke="#ffffff" stroke-width="120"/>
+    <path d="M512 610 C512 520 644 500 644 330 V230" stroke="#ffffff" stroke-width="104"/>
+    <!-- Farbdoppler: rot = Fluss auf die Sonde zu, blau = von ihr weg -->
+    <path d="M512 860 V610 C512 520 380 500 380 330 V230" stroke="#dc2626" stroke-width="52"/>
+    <path d="M512 610 C512 520 644 500 644 330 V230" stroke="#2563eb" stroke-width="44"/>
+  </g>
+  <!-- Doppler-Spektrum -->
+  <path d="M150 800 L228 800 L262 700 L300 800 L350 800" fill="none" stroke="#bfdbfe" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M674 800 L722 800 L756 700 L794 800 L874 800" fill="none" stroke="#bfdbfe" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
